@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBERT Text Summarizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-glow glow-left"></div>
+    <div class="background-glow glow-right"></div>
+
+    <main class="container">
+        <header class="hero fade-up">
+            <span class="badge">Sentence-BERT + Flask</span>
+            <h1>Professional Text Summarizer</h1>
+            <p class="subtitle">Turn long content into focused, readable highlights with semantic sentence ranking.</p>
+        </header>
+
+        <section class="card input-card fade-up delay-1">
+            <form method="post">
+                <div class="field-group">
+                    <label for="text">Input Text</label>
+                    <textarea id="text" name="text" rows="12" placeholder="Paste your article, report, notes, or any long-form text here...">{{ text }}</textarea>
+                </div>
+
+                <div class="controls-row">
+                    <div class="field-group slider-group">
+                        <label for="ratio">Summary Ratio</label>
+                        <input
+                            id="ratio"
+                            name="ratio"
+                            type="range"
+                            min="0.10"
+                            max="0.90"
+                            step="0.05"
+                            value="{{ '%.2f'|format(ratio) }}"
+                            oninput="document.getElementById('ratioValue').textContent = this.value"
+                        >
+                    </div>
+                    <div class="ratio-chip">
+                        <span id="ratioValue">{{ '%.2f'|format(ratio) }}</span>
+                    </div>
+                </div>
+
+                <button type="submit">Generate Summary</button>
+            </form>
+        </section>
+
+        {% if error %}
+            <section class="card error fade-up delay-2">{{ error }}</section>
+        {% endif %}
+
+        {% if summary %}
+            <section class="card result-card fade-up delay-2">
+                <div class="result-head">
+                    <h2>Summary Output</h2>
+                </div>
+                <p>{{ summary }}</p>
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>
